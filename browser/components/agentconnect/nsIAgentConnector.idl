@@ -1,0 +1,49 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#include "nsISupports.idl"
+
+/**
+ * A connection to a local agent process, made over a pipe the agent owns.
+ */
+[scriptable, uuid(9851a481-1744-41f0-98be-8390b3981374)]
+interface nsIAgentConnection : nsISupports
+{
+  readonly attribute unsigned long peerProcessId;
+  readonly attribute AString peerBinaryPath;
+
+  /**
+   * One of "verified", "untrusted", "unsigned", "invalid" or "error".
+   */
+  readonly attribute ACString signatureStatus;
+  readonly attribute AString signatureDetail;
+  readonly attribute AString signerName;
+  readonly attribute AString signerOrganization;
+
+  /**
+   * Reads everything the agent sends until it closes its end (at most 64 KiB)
+   * and resolves with it, decoded as UTF-8.
+   */
+  [implicit_jscontext]
+  Promise readMessage();
+
+  void close();
+};
+
+[scriptable, uuid(8576131c-27ef-4374-983d-81809a58bf3a)]
+interface nsIAgentConnector : nsISupports
+{
+  /**
+   * Connects to the agent's pipe and checks the code signature of the process
+   * that owns it.
+   *
+   * @param aPipeName
+   *        On Windows, a local pipe name, either bare or as
+   *        \\.\pipe\<name>. On macOS, the absolute path of a Unix domain
+   *        socket.
+   * @resolves nsIAgentConnection
+   */
+  [implicit_jscontext]
+  Promise connect(in AString aPipeName);
+};

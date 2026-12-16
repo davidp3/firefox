@@ -1,0 +1,32 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+with Files("**"):
+    BUG_COMPONENT = ("Firefox", "General")
+
+DIRS += ["agent"]
+
+XPIDL_SOURCES += ["nsIAgentConnector.idl"]
+XPIDL_MODULE = "browser_agentconnect"
+
+XPCOM_MANIFESTS += ["components.conf"]
+
+MOZ_SRC_FILES += ["AgentConnectCommandLineHandler.sys.mjs"]
+
+SOURCES += ["AgentConnector.cpp"]
+
+SOURCE_HEADERS += [
+    "AgentConnector.h",
+    "common/AgentSignature.h",
+]
+
+if CONFIG["OS_ARCH"] == "WINNT":
+    SOURCES += ["common/AgentSignature_win.cpp"]
+    OS_LIBS += ["crypt32", "wintrust"]
+else:
+    SOURCES += ["common/AgentSignature_mac.cpp"]
+
+LOCAL_INCLUDES += ["common"]
+
+FINAL_LIBRARY = "browsercomps"

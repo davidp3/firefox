@@ -1,0 +1,30 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+Program("agent-poc")
+
+DIST_SUBDIR = ""
+
+SOURCES += ["agent.cpp"]
+
+LOCAL_INCLUDES += ["../common"]
+
+if CONFIG["OS_ARCH"] == "WINNT":
+    SOURCES += ["../common/AgentSignature_win.cpp"]
+    OS_LIBS += ["advapi32", "crypt32", "shlwapi", "wintrust"]
+    DEFINES["UNICODE"] = True
+    DEFINES["_UNICODE"] = True
+    USE_STATIC_MSVCRT = True
+    WIN32_WIDE_ENTRY = True
+else:
+    SOURCES += ["../common/AgentSignature_mac.cpp"]
+    OS_LIBS += [
+        "-framework CoreFoundation",
+        "-framework CoreServices",
+        "-framework Security",
+    ]
+
+DisableStlWrapping()
+
+NO_PGO = True
