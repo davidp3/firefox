@@ -22,8 +22,7 @@ SOURCE_HEADERS += [
 ]
 
 if CONFIG["OS_ARCH"] == "WINNT":
-    SOURCES += ["common/AgentSignature_win.cpp"]
-    OS_LIBS += ["crypt32", "wintrust"]
+    SOURCES += ["AgentSignature_win.cpp"]
 else:
     SOURCES += ["common/AgentSignature_mac.cpp"]
 

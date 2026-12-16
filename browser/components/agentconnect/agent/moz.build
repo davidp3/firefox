@@ -11,7 +11,7 @@ SOURCES += ["agent.cpp"]
 LOCAL_INCLUDES += ["../common"]
 
 if CONFIG["OS_ARCH"] == "WINNT":
-    SOURCES += ["../common/AgentSignature_win.cpp"]
+    SOURCES += ["AgentSignature_win.cpp"]
     OS_LIBS += ["advapi32", "crypt32", "shlwapi", "wintrust"]
     DEFINES["UNICODE"] = True
     DEFINES["_UNICODE"] = True
